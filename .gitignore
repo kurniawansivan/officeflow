@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+*.sqlite3
+
+# Node
+node_modules/
+.build/
+.svelte-kit/
+dist/
+pnpm-lock.yaml
+yarn.lock
+
+# Editor / OS
+.DS_Store
+.vscode/
+
+# Devcontainer
+.devcontainer/local-state/

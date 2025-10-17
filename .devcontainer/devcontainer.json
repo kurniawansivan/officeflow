@@ -1,0 +1,51 @@
+{
+  "name": "OfficeFlow Dev",
+  "build": { "dockerfile": "Dockerfile" },
+  "workspaceFolder": "/workspaces/officeflow",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/scripts/postgres-init.sh",
+  "forwardPorts": [8000, 5173, 5432],
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true,
+
+        // 👇 Tell Pylance where our package is
+        "python.analysis.extraPaths": [
+          "/workspaces/officeflow/backend",
+          "/workspaces/officeflow/backend/app"
+        ],
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+
+        "sqltools.connections": [
+          {
+            "name": "OfficeFlow Postgres (DevContainer)",
+            "driver": "PostgreSQL",
+            "server": "localhost",
+            "port": 5432,
+            "database": "officeflow",
+            "username": "app",
+            "password": "app",
+            "previewLimit": 50
+          }
+        ]
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "svelte.svelte-vscode",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  },
+
+  // 👇 Make the runtime import paths match the editor
+  "containerEnv": {
+    "PYTHONPATH": "/workspaces/officeflow/backend"
+  }
+}
